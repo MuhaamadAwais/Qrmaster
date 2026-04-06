@@ -2,7 +2,13 @@ import 'package:flutter/material.dart';
 
 class Maindesignwid extends StatefulWidget {
   final Animation<Offset> textfieldanimation;
-  const Maindesignwid({super.key, required this.textfieldanimation});
+  final Function(String) onGenerate;
+
+  const Maindesignwid({
+    super.key,
+    required this.textfieldanimation,
+    required this.onGenerate,
+  });
 
   @override
   State<Maindesignwid> createState() => _MaindesignwidState();
@@ -10,63 +16,100 @@ class Maindesignwid extends StatefulWidget {
 
 class _MaindesignwidState extends State<Maindesignwid> {
   int selectedIndex = 0;
+  late TextEditingController controller;
+
+  @override
+  void initState() {
+    super.initState();
+    controller = TextEditingController(); // initialize
+  }
+
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     double width = MediaQuery.of(context).size.width;
     double height = MediaQuery.of(context).size.height;
 
-    return Padding(
-      padding: const EdgeInsets.all(12.0),
-      child: SingleChildScrollView(
-        child: SlideTransition(
-          position: widget.textfieldanimation,
-          child: Column(
-            children: [
-              /// 🔹 Top Row
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  inputdes(
-                    0,
-                    width * 0.2,
-                    height * 0.1,
-                    Icons.description_outlined,
-                    "Text",
-                  ),
-                  inputdes(
-                    1,
-                    width * 0.2,
-                    height * 0.1,
-                    Icons.link_rounded,
-                    "URL",
-                  ),
-                  inputdes(
-                    2,
-                    width * 0.2,
-                    height * 0.1,
-                    Icons.person_outline,
-                    "Contact",
-                  ),
-                  inputdes(
-                    3,
-                    width * 0.2,
-                    height * 0.1,
-                    Icons.account_balance_wallet_outlined,
-                    "Payment",
-                  ),
-                ],
-              ),
-
-              const SizedBox(height: 20),
-
-              /// 🔹 Dynamic Bottom
-              bottomWidget(),
-
-              const SizedBox(height: 20),
-
-              /// 🔹 Button
-              Container(
+    return SingleChildScrollView(
+      child: SlideTransition(
+        position: widget.textfieldanimation,
+        child: Column(
+          children: [
+            // 🔹 Top Row
+            Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                inputdes(
+                  0,
+                  width * 0.21,
+                  height * 0.1,
+                  Icons.description_outlined,
+                  "Text",
+                ),
+                SizedBox(width: 12),
+                inputdes(
+                  1,
+                  width * 0.21,
+                  height * 0.1,
+                  Icons.link_rounded,
+                  "URL",
+                ),
+                SizedBox(width: 12),
+                inputdes(
+                  2,
+                  width * 0.21,
+                  height * 0.1,
+                  Icons.person_outline,
+                  "Contact",
+                ),
+                SizedBox(width: 12),
+                inputdes(
+                  3,
+                  width * 0.21,
+                  height * 0.1,
+                  Icons.account_balance_wallet_outlined,
+                  "Payment",
+                ),
+              ],
+            ),
+            const SizedBox(height: 20),
+            // 🔹 Bottom Input
+            bottomWidget(),
+            const SizedBox(height: 20),
+            // 🔹 Generate Button
+            GestureDetector(
+              onTap: () {
+                if (controller.text.trim().isEmpty) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: const Text(
+                        "Please enter the data...",
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      backgroundColor: Colors.green,
+                      behavior: SnackBarBehavior.floating,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      dismissDirection:
+                          DismissDirection.up,
+                      duration: const Duration(seconds: 2),
+                    ),
+                  );
+                } else {
+                  widget.onGenerate(controller.text);
+                }
+              },
+              child: Container(
                 width: width,
                 height: height * 0.08,
                 decoration: BoxDecoration(
@@ -86,14 +129,14 @@ class _MaindesignwidState extends State<Maindesignwid> {
                   ),
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
   }
 
-  /// 🔹 Top Containers
+  // 🔹 Top Buttons
   Widget inputdes(
     int selectIndex,
     double wid,
@@ -106,6 +149,7 @@ class _MaindesignwidState extends State<Maindesignwid> {
       onTap: () {
         setState(() {
           selectedIndex = selectIndex;
+          controller.clear();
         });
       },
       child: Container(
@@ -140,27 +184,23 @@ class _MaindesignwidState extends State<Maindesignwid> {
     );
   }
 
-  /// 🔹 Bottom UI Change
+  // 🔹 Bottom Input Widget
   Widget bottomWidget() {
     switch (selectedIndex) {
       case 0:
         return buildInputBox("Enter your text here...");
-
       case 1:
         return buildInputBox("example.com");
-
       case 2:
-        return buildInputBox("Name:one Doe");
-
+        return buildInputBox("Name: John Doe");
       case 3:
-        return buildInputBox("Payment details or Upi ID");
-
+        return buildInputBox("Payment details or UPI ID");
       default:
         return Container();
     }
   }
 
-  /// 🔹 Reusable Input Box
+  // 🔹 Input Box
   Widget buildInputBox(String hint) {
     return Container(
       width: double.infinity,
@@ -172,36 +212,22 @@ class _MaindesignwidState extends State<Maindesignwid> {
       ),
       child: Padding(
         padding: const EdgeInsets.all(8.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(4.0),
-              child: Text("Enter Data"),
+        child: TextField(
+          controller: controller,
+          decoration: InputDecoration(
+            hintText: hint,
+            filled: true,
+            fillColor: Colors.white,
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(10),
+              borderSide: BorderSide(color: Colors.grey),
             ),
-            SizedBox(
-              height: 45,
-              child: TextField(
-                decoration: InputDecoration(
-                  hintText: hint,
-                  filled: true, // 👈 important
-                  fillColor: Colors.white, // 👈 white background
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(10),
-                    borderSide: BorderSide(color: Colors.grey),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(10),
-                    borderSide: BorderSide(color: Colors.green),
-                  ),
-                ),
-              ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(10),
+              borderSide: BorderSide(color: Colors.green),
             ),
-          ],
+          ),
         ),
       ),
     );

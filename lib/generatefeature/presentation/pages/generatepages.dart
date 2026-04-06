@@ -4,6 +4,7 @@ import 'package:scannerapp/generatefeature/presentation/widgets/qrganeratewid.da
 import 'package:scannerapp/generatefeature/presentation/widgets/texttopwid.dart';
 import 'package:scannerapp/settingfeature/presentation/pages/settingpage.dart';
 
+
 class Generatepages extends StatefulWidget {
   const Generatepages({super.key});
 
@@ -11,36 +12,27 @@ class Generatepages extends StatefulWidget {
   State<Generatepages> createState() => _GeneratepagesState();
 }
 
-class _GeneratepagesState extends State<Generatepages>
-    with TickerProviderStateMixin {
+class _GeneratepagesState extends State<Generatepages> with TickerProviderStateMixin {
   late AnimationController _textanimationController;
   late AnimationController _fieldsanimationController;
   late Animation<Offset> textanimation;
   late Animation<Offset> fieldsanimation;
+
+  String qrData = "";
+
   @override
   void initState() {
     super.initState();
-    _textanimationController = AnimationController(
-      vsync: this,
-      duration: Duration(milliseconds: 400),
-    );
-    _fieldsanimationController = AnimationController(
-      vsync: this,
-      duration: Duration(milliseconds: 400),
-    );
+    _textanimationController = AnimationController(vsync: this, duration: Duration(milliseconds: 400));
+    _fieldsanimationController = AnimationController(vsync: this, duration: Duration(milliseconds: 400));
 
-    textanimation = Tween<Offset>(
-      begin: Offset(0, 1),
-      end: Offset.zero,
-    ).animate(_textanimationController);
-    fieldsanimation = Tween<Offset>(
-      begin: Offset(0, 1),
-      end: Offset.zero,
-    ).animate(_fieldsanimationController);
+    textanimation = Tween<Offset>(begin: Offset(0, 1), end: Offset.zero).animate(_textanimationController);
+    fieldsanimation = Tween<Offset>(begin: Offset(0, 1), end: Offset.zero).animate(_fieldsanimationController);
 
     _textanimationController.forward();
     _fieldsanimationController.forward();
   }
+
   @override
   void dispose() {
     _fieldsanimationController.dispose();
@@ -57,27 +49,17 @@ class _GeneratepagesState extends State<Generatepages>
           leading: Padding(
             padding: const EdgeInsets.all(8.0),
             child: Container(
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: Center(
-                child: Icon(Icons.qr_code, color: Colors.green.shade500),
-              ),
+              decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(10)),
+              child: Center(child: Icon(Icons.qr_code, color: Colors.green.shade500)),
             ),
           ),
-          title: Text(
-            "QR Master",
-            style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
-          ),
+          title: Text("QR Master", style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white)),
           actions: [
             Padding(
               padding: EdgeInsets.only(right: 10),
               child: IconButton(
                 onPressed: () {
-                  Navigator.of(context).push(
-                    MaterialPageRoute(builder: (context) => Settingpage()),
-                  );
+                  Navigator.of(context).push(MaterialPageRoute(builder: (context) => Settingpage()));
                 },
                 icon: Icon(Icons.settings_outlined, color: Colors.white),
               ),
@@ -91,12 +73,16 @@ class _GeneratepagesState extends State<Generatepages>
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: Texttopwid(textanimation: textanimation),
+                Padding(padding: const EdgeInsets.all(8.0), child: Texttopwid(textanimation: textanimation)),
+                Maindesignwid(
+                  textfieldanimation: fieldsanimation,
+                  onGenerate: (value) {
+                    setState(() {
+                      qrData = value;
+                    });
+                  },
                 ),
-                Maindesignwid(textfieldanimation: fieldsanimation),
-                Qrganeratewid(),
+                if (qrData.isNotEmpty) Qrganeratewid(data: qrData),
                 SizedBox(height: 30),
               ],
             ),

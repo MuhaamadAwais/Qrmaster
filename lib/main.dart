@@ -32,7 +32,7 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-  int selectedIndex = -1; // -1 = Home screen
+  int selectedIndex = -1; 
 
   final List<Widget> pages = [
     const Generatepages(),
@@ -47,15 +47,13 @@ class _MyHomePageState extends State<MyHomePage> {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        body: selectedIndex == -1
-            ? const Homepage() // Home screen
-            : pages[selectedIndex], // Generate or Scan
-        bottomNavigationBar: Bottomnavigationclas(
-          selectedIndex: selectedIndex,
-          onTap: onItemTapped,
-        ),
+    return Scaffold(
+      body: selectedIndex == -1
+          ? const Homepage() // Home screen
+          : pages[selectedIndex], // Generate or Scan
+      bottomNavigationBar: Bottomnavigationclas(
+        selectedIndex: selectedIndex,
+        onTap: onItemTapped,
       ),
     );
   }

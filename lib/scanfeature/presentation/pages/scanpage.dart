@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:scannerapp/scanfeature/presentation/pages/modelscan.dart';
+import 'package:scannerapp/scanfeature/presentation/pages/scanstorage.dart';
 import 'package:scannerapp/scanfeature/presentation/widgets/camerapreviewid.dart';
 import 'package:scannerapp/scanfeature/presentation/widgets/hiostorywid.dart';
 import 'package:scannerapp/scanfeature/presentation/widgets/startscanningconti.dart';
@@ -11,14 +13,24 @@ class Scanpage extends StatefulWidget {
   State<Scanpage> createState() => _ScanpageState();
 }
 
+List<Modelscan> scanHistory = [];
+
 class _ScanpageState extends State<Scanpage> with TickerProviderStateMixin {
   late AnimationController _iconsanimationController;
   late AnimationController _textsanimationController;
   late Animation<double> _iconsanimation;
   late Animation<double> _textsanimation;
+  void loadData() async {
+    final data = await ScanStorage.loadScans();
+    setState(() {
+      scanHistory = data;
+    });
+  }
+
   @override
   void initState() {
     super.initState();
+    loadData();
 
     _iconsanimationController = AnimationController(
       vsync: this,
@@ -50,46 +62,47 @@ class _ScanpageState extends State<Scanpage> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        appBar: AppBar(
-          backgroundColor: Colors.green.shade500,
-          leading: Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Container(
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: Center(
-                child: Icon(Icons.qr_code, color: Colors.green.shade500),
-              ),
-            ),
-          ),
-          title: Text(
-            "QR Master",
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Colors.green.shade500,
+        leading: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Container(
+            decoration: BoxDecoration(
               color: Colors.white,
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Center(
+              child: Icon(Icons.qr_code, color: Colors.green.shade500),
             ),
           ),
-          actions: [
-            Padding(
-              padding: EdgeInsets.only(right: 10),
-              child: IconButton(
-                onPressed: () {
-                  Navigator.of(context).push(
-                    MaterialPageRoute(builder: (context) => Settingpage()),
-                  );
-                },
-                icon: Icon(Icons.settings_outlined, color: Colors.white),
-              ),
-            ),
-          ],
         ),
+        title: Text(
+          "QR Master",
+          style: TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.bold,
+            color: Colors.white,
+          ),
+        ),
+        actions: [
+          Padding(
+            padding: EdgeInsets.only(right: 10),
+            child: IconButton(
+              onPressed: () {
+                Navigator.of(
+                  context,
+                ).push(MaterialPageRoute(builder: (context) => Settingpage()));
+              },
+              icon: Icon(Icons.settings_outlined, color: Colors.white),
+            ),
+          ),
+        ],
+      ),
 
-        body: SingleChildScrollView(
+      backgroundColor: Colors.white,
+      body: SafeArea(
+        child: SingleChildScrollView(
           child: Column(
             children: [
               Camerapreviewid(
@@ -97,9 +110,16 @@ class _ScanpageState extends State<Scanpage> with TickerProviderStateMixin {
                 textsanimation: _textsanimation,
               ),
               SizedBox(height: 10),
-              Startscanningconti(),
+              Startscanningconti(
+                onScan: (String result) {
+                  setState(() {
+                    scanHistory.add(Modelscan(result: result));
+                  });
+                  ScanStorage.saveScans(scanHistory);
+                },
+              ),
               SizedBox(height: 10),
-              Hiostorywid(),
+              Hiostorywid(scans: scanHistory),
               SizedBox(height: 0),
             ],
           ),

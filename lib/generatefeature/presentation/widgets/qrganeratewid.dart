@@ -1,10 +1,74 @@
+import 'dart:io';
+import 'dart:typed_data';
+import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:qr_flutter/qr_flutter.dart';
+import 'package:share_plus/share_plus.dart';
 
-class Qrganeratewid extends StatelessWidget {
+class QrGenerateWid extends StatefulWidget {
   final String data;
 
-  const Qrganeratewid({super.key, required this.data});
+  const QrGenerateWid({super.key, required this.data});
+
+  @override
+  State<QrGenerateWid> createState() => _QrGenerateWidState();
+}
+
+class _QrGenerateWidState extends State<QrGenerateWid> {
+  final GlobalKey globalKey = GlobalKey();
+
+  Future<void> _shareQrCode() async {
+    try {
+      final qrPainter = QrPainter(
+        data: widget.data,
+        version: QrVersions.auto,
+        gapless: false,
+        color: Colors.black,
+        emptyColor: Colors.white,
+      );
+
+      final tempDir = await getTemporaryDirectory();
+      final file = await File('${tempDir.path}/qr.png');
+
+      final pngBytes = await qrPainter.toImageData(300); // 300px
+      await file.writeAsBytes(pngBytes!.buffer.asUint8List());
+
+      await Share.shareXFiles([XFile(file.path)], text: 'My QR Code');
+    } catch (e) {
+      print("Error sharing QR code: $e");
+    }
+  }
+
+  Future<void> copyQrImageToClipboard(String data) async {
+    try {
+      final qrPainter = QrPainter(
+        data: data,
+        version: QrVersions.auto,
+        gapless: false,
+        color: Colors.black,
+        emptyColor: Colors.white,
+      );
+
+      // Render QR code to image
+      final pngBytes = await qrPainter.toImageData(300); // 300px size
+
+      if (pngBytes != null) {
+        // On mobile, Clipboard only supports text; show warning
+        // On desktop platforms, you could implement proper image clipboard via platform channels
+        await Clipboard.setData(
+          ClipboardData(
+            text: data, // fallback: copy QR data as text
+          ),
+        );
+        print("QR image bytes generated. Copied QR data as text to clipboard.");
+      }
+    } catch (e) {
+      print("Error copying QR image: $e");
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -21,34 +85,58 @@ class Qrganeratewid extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.all(12.0),
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.center, // Center vertically
-            crossAxisAlignment: CrossAxisAlignment.center, // Center horizontally
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              // ✅ QR Code Display
-              if (data.isNotEmpty)
-                Center(
+              if (widget.data.isNotEmpty)
+                RepaintBoundary(
+                  key: globalKey,
                   child: QrImageView(
-                    data: data,
+                    data: widget.data,
                     version: QrVersions.auto,
-                    size: width *0.6, // Adjust size as needed
+                    size: width * 0.6,
                   ),
                 )
               else
                 SizedBox(
                   width: width,
                   height: height * 0.24,
-                  child: Center(child: Text("QR code will appear here")),
+                  child: const Center(child: Text("QR code will appear here")),
                 ),
-
               const SizedBox(height: 30),
-
-              // ✅ Action Buttons
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  designimplement(width * 0.27, height * 0.1, Icons.logout, 'Save', 1),
-                  designimplement(width * 0.27, height * 0.1, Icons.copy_outlined, 'Copy', 0),
-                  designimplement(width * 0.27, height * 0.1, Icons.share_outlined, 'Share', 0),
+                  designImplement(
+                    width * 0.27,
+                    height * 0.1,
+                    Icons.copy_outlined,
+                    'Copy',
+                    0,
+                    () {
+                      copyQrImageToClipboard(widget.data);
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          backgroundColor: Colors.green,
+                          behavior: SnackBarBehavior.floating,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          dismissDirection: DismissDirection.up,
+                          duration: const Duration(seconds: 2),
+                          content: Text("Copied"),
+                        ),
+                      );
+                    },
+                  ),
+                  designImplement(
+                    width * 0.27,
+                    height * 0.1,
+                    Icons.share_outlined,
+                    'Share',
+                    0,
+                    _shareQrCode,
+                  ),
                 ],
               ),
             ],
@@ -58,27 +146,41 @@ class Qrganeratewid extends StatelessWidget {
     );
   }
 
-  Widget designimplement(double wid, double hei, IconData iconselect, String textselect, int turnscount) {
-    return Container(
-      width: wid,
-      height: hei,
-      decoration: BoxDecoration(
-        color: Colors.grey.withOpacity(0.25),
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          RotatedBox(
-            quarterTurns: turnscount,
-            child: Icon(iconselect, color: Colors.green,size: 30,),
-          ),
-          const SizedBox(height: 5),
-          Text(
-            textselect,
-            style: const TextStyle(color: Colors.black, fontWeight: FontWeight.bold, fontSize: 16),
-          ),
-        ],
+  Widget designImplement(
+    double wid,
+    double hei,
+    IconData iconselect,
+    String textselect,
+    int turnscount,
+    VoidCallback ontabs,
+  ) {
+    return GestureDetector(
+      onTap: ontabs,
+      child: Container(
+        width: wid,
+        height: hei,
+        decoration: BoxDecoration(
+          color: Colors.grey.withOpacity(0.25),
+          borderRadius: BorderRadius.circular(20),
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            RotatedBox(
+              quarterTurns: turnscount,
+              child: Icon(iconselect, color: Colors.green, size: 30),
+            ),
+            const SizedBox(height: 5),
+            Text(
+              textselect,
+              style: const TextStyle(
+                color: Colors.black,
+                fontWeight: FontWeight.bold,
+                fontSize: 16,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

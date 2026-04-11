@@ -14,16 +14,14 @@ class Toptext extends StatelessWidget {
               context,
             ).push(MaterialPageRoute(builder: (context) => Settingpage()));
           },
-          child: Icon(Icons.arrow_back, color: Colors.black, size: 50),
+          child: Icon(Icons.arrow_back, color: Colors.black, size: 30),
         ),
-        SizedBox(width: 10),
-        Icon(Icons.privacy_tip_outlined, color: Colors.green, size: 50),
         SizedBox(width: 10),
         Text(
           "Privacy Policy",
           style: TextStyle(
             color: Colors.black,
-            fontSize: 20,
+            fontSize: 18,
             fontWeight: FontWeight.bold,
           ),
         ),

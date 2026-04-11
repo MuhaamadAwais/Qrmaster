@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:scannerapp/homefeatures/presentation/pages/homepage.dart';
 import 'package:scannerapp/main.dart';
 import 'package:scannerapp/settingfeature/presentation/widgets/aboutwid.dart';
@@ -98,8 +99,7 @@ class _SettingpageState extends State<Settingpage>
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
+    return  Scaffold(
         backgroundColor: Colors.white,
         appBar: AppBar(
           backgroundColor: Colors.green.shade500,
@@ -113,6 +113,7 @@ class _SettingpageState extends State<Settingpage>
               child: Center(
                 child: Icon(Icons.qr_code, color: Colors.green.shade500),
               ),
+      
             ),
           ),
           title: Text(
@@ -131,7 +132,10 @@ class _SettingpageState extends State<Settingpage>
                 icon: Icon(Icons.settings_outlined, color: Colors.white),
               ),
             ),
+      
+            
           ],
+      
         ),
         body: SingleChildScrollView(
           child: Padding(
@@ -143,10 +147,11 @@ class _SettingpageState extends State<Settingpage>
                     opacity: _fadeanimationtext,
                     child: Row(
                       children: [
+                        SizedBox(height: 20),
                         GestureDetector(
                           onTap: () {
-                            Navigator.of(context).push(
-                              MaterialPageRoute(builder: (context) => MyApp()),
+                            Navigator.of(context).pushAndRemoveUntil(
+                              MaterialPageRoute(builder: (context) => MyApp()),(route) => false,
                             );
                           },
                           child: Icon(
@@ -155,7 +160,7 @@ class _SettingpageState extends State<Settingpage>
                             size: 30,
                           ),
                         ),
-                        SizedBox(width: 20),
+                        SizedBox(width: 10),
                         Text(
                           "Settings",
                           style: TextStyle(
@@ -169,9 +174,9 @@ class _SettingpageState extends State<Settingpage>
                   ),
                 ),
                 SizedBox(height: 10),
-                Topcontishow(fadeanimationmainconti: _fadeanimationconti),
+                Topcontishow(fadeanimationmainconti: _fadeanimationconti,),
                 SizedBox(height: 5),
-                Apperancewid(apperanceanimation: _apperanceslideanimation),
+                // Apperancewid(apperanceanimation: _apperanceslideanimation),
                 SizedBox(height: 5),
                 Datamanagment(dataanimation: _datalideanimation),
                 SizedBox(height: 5),
@@ -183,7 +188,6 @@ class _SettingpageState extends State<Settingpage>
             ),
           ),
         ),
-      ),
     );
   }
 }

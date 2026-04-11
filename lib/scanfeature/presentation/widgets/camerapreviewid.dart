@@ -23,12 +23,11 @@ class Camerapreviewid extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             SizedBox(height: 40),
-
             FadeTransition(
               opacity: iconanimation,
               child: Icon(
                 Icons.camera_alt_outlined,
-                size: 60,
+                
                 color: Colors.white70,
               ),
             ),

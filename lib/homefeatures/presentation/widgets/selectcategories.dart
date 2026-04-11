@@ -35,7 +35,7 @@ class _SelectcategoriesState extends State<Selectcategories> {
           () {
             Navigator.of(
               context,
-            ).push(MaterialPageRoute(builder: (context) => Generatepages()));
+            ).pushAndRemoveUntil(MaterialPageRoute(builder: (context) => Generatepages(),),(route) => false,);
           },
           widget.leftanimation,
         ),
@@ -52,7 +52,7 @@ class _SelectcategoriesState extends State<Selectcategories> {
           () {
             Navigator.of(
               context,
-            ).push(MaterialPageRoute(builder: (context) => Scanpage()));
+            ).pushAndRemoveUntil(MaterialPageRoute(builder: (context) => Scanpage()),(route) => false,);
           },
           widget.rightanimation,
         ),

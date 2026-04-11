@@ -10,9 +10,6 @@ import 'package:scannerapp/privacypolicyfeatures/presentation/widgets/toptext.da
 import 'package:scannerapp/privacypolicyfeatures/presentation/widgets/yourright.dart';
 import 'package:scannerapp/settingfeature/presentation/pages/settingpage.dart';
 
-void main() {
-  runApp(MaterialApp(home: Privacypage()));
-}
 
 class Privacypage extends StatefulWidget {
   const Privacypage({super.key});
@@ -24,47 +21,49 @@ class Privacypage extends StatefulWidget {
 class _PrivacypageState extends State<Privacypage> {
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        backgroundColor: Colors.white,
-        appBar: AppBar(
-          backgroundColor: Colors.green.shade500,
-          leading: Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Container(
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: Center(
-                child: Icon(Icons.qr_code, color: Colors.green.shade500),
-              ),
+    return Scaffold(
+      backgroundColor: Colors.white,
+      appBar: AppBar(
+        backgroundColor: Colors.green.shade500,
+        leading: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Container(
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Center(
+              child: Icon(Icons.qr_code, color: Colors.green.shade500),
             ),
           ),
-          title: Text(
-            "QR Master",
-            style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
-          ),
-          actions: [
-            Padding(
-              padding: EdgeInsets.only(right: 10),
-              child: IconButton(
-                onPressed: () {
-                  Navigator.of(context).push(
-                    MaterialPageRoute(builder: (context) => Settingpage()),
-                  );
-                },
-                icon: Icon(Icons.settings_outlined, color: Colors.white),
-              ),
-            ),
-          ],
         ),
-
-        body: SingleChildScrollView(
+        title: Text(
+          "QR Master",
+          style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
+        ),
+        actions: [
+          Padding(
+            padding: EdgeInsets.only(right: 10),
+            child: IconButton(
+              onPressed: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute(builder: (context) => Settingpage()),
+                );
+              },
+              icon: Icon(Icons.settings_outlined, color: Colors.white),
+            ),
+          ),
+        ],
+      ),
+    
+      body: SafeArea
+      (
+        child: SingleChildScrollView(
           child: Padding(
             padding: const EdgeInsets.all(8.0),
             child: Column(
               children: [
+                SizedBox(height: 20),
                 Toptext(),
                 SizedBox(height: 10),
                 Firsttext(),
@@ -81,7 +80,7 @@ class _PrivacypageState extends State<Privacypage> {
                 SizedBox(height: 10),
                 Yourright(),
                 SizedBox(height: 10),
-
+        
                 Contentwid(),
                 SizedBox(height: 30),
               ],

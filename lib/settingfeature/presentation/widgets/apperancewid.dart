@@ -1,15 +1,21 @@
 import 'package:flutter/material.dart';
 
-class Apperancewid extends StatelessWidget {
+class Apperancewid extends StatefulWidget {
   final Animation<Offset> apperanceanimation;
-  const Apperancewid({super.key,required this.apperanceanimation});
+  const Apperancewid({super.key, required this.apperanceanimation,});
 
+  @override
+  State<Apperancewid> createState() => _ApperancewidState();
+}
+
+class _ApperancewidState extends State<Apperancewid> {
+  bool changevalue = false;
   @override
   Widget build(BuildContext context) {
     double width = MediaQuery.of(context).size.width;
     double height = MediaQuery.of(context).size.height;
     return SlideTransition(
-      position: apperanceanimation,
+      position: widget.apperanceanimation,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -20,7 +26,7 @@ class Apperancewid extends StatelessWidget {
               style: TextStyle(
                 color: Colors.grey.shade500,
                 fontWeight: FontWeight.bold,
-                fontSize: 16
+                fontSize: 16,
               ),
             ),
           ),
@@ -53,7 +59,7 @@ class Apperancewid extends StatelessWidget {
                           child: Icon(
                             Icons.settings_outlined,
                             color: Colors.green,
-                            size: 40,
+                            size: 30,
                           ),
                         ),
                       ),
@@ -72,9 +78,14 @@ class Apperancewid extends StatelessWidget {
                     ),
                     Expanded(
                       flex: 2,
-                      child: RotatedBox(
-                        quarterTurns: 2,
-                        child: Switch(value: false, onChanged: (value) {}),
+                      child: Switch(
+
+                        value: changevalue,
+                        onChanged: (value) {
+                          setState(() {
+                            changevalue = value;
+                          });
+                        },
                       ),
                     ),
                   ],

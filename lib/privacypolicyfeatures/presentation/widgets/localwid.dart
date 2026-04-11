@@ -16,7 +16,7 @@ class Localwid extends StatelessWidget {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(width: 2, color: Colors.grey.withOpacity(0.25)),
+          border: Border.all(width: 2, color: Colors.green.withOpacity(0.25)),
         ),
         child: Padding(
           padding: const EdgeInsets.all(8.0),

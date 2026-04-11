@@ -69,19 +69,20 @@ class _HomepageState extends State<Homepage> with TickerProviderStateMixin {
       vsync: this,
       duration: Duration(milliseconds: 600),
     );
-    _animationleft = Tween<Offset>(begin: Offset(1, 0), end: Offset.zero)
-        .animate(_animationcontileftcontoller,
-               );
+    _animationleft = Tween<Offset>(
+      begin: Offset(1, 0),
+      end: Offset.zero,
+    ).animate(_animationcontileftcontoller);
     _animationcontileftcontoller.forward();
 
     _animationcontirightcontoller = AnimationController(
       vsync: this,
       duration: Duration(milliseconds: 600),
     );
-    _animationright = Tween<Offset>(begin: Offset(-1, 0), end: Offset.zero)
-        .animate(
-         _animationcontirightcontoller
-        );
+    _animationright = Tween<Offset>(
+      begin: Offset(-1, 0),
+      end: Offset.zero,
+    ).animate(_animationcontirightcontoller);
     _animationcontirightcontoller.forward();
   }
 
@@ -100,65 +101,67 @@ class _HomepageState extends State<Homepage> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: AppBar(
-        backgroundColor: Colors.green.shade500,
-        leading: Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: Container(
-            decoration: BoxDecoration(
+        backgroundColor: Colors.white,
+        appBar: AppBar(
+          backgroundColor: Colors.green.shade500,
+          leading: Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Container(
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Center(
+                child: Icon(Icons.qr_code, color: Colors.green.shade500),
+              ),
+            ),
+          ),
+          title: Text(
+            "QR Master",
+            style: TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
               color: Colors.white,
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Center(
-              child: Icon(Icons.qr_code, color: Colors.green.shade500),
             ),
           ),
-        ),
-        title: Text(
-          "QR Master",
-          style: TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
-            color: Colors.white,
-          ),
-        ),
-        actions: [
-          Padding(
-            padding: EdgeInsets.only(right: 10),
-            child: IconButton(
-              onPressed: () {
-                Navigator.of(
-                  context,
-                ).push(MaterialPageRoute(builder: (context) => Settingpage()));
-              },
-              icon: Icon(Icons.settings_outlined, color: Colors.white),
+          actions: [
+            Padding(
+              padding: EdgeInsets.only(right: 10),
+              child: IconButton(
+                onPressed: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute(builder: (context) => Settingpage()),
+                  );
+                },
+                icon: Icon(Icons.settings_outlined, color: Colors.white),
+              ),
             ),
-          ),
-        ],
-      ),
-
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            SizedBox(height: 20),
-            Designconti(
-              turnsset: _rotatwionanimation,
-              fadetranction: _fadeanimation,
-            ),
-            SizedBox(height: 20),
-            Textwidgets(slideAnimation: _animationslidee),
-            SizedBox(height: 20),
-            Selectcategories(
-              leftanimation: _animationleft,
-              rightanimation: _animationright,
-            ),
-            SizedBox(height: 10),
-            Detailsinfoconti(),
-            SizedBox(height: 30),
           ],
         ),
-      ),
-    );
+
+        body: SafeArea(
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
+                SizedBox(height: 20),
+                Designconti(
+                  turnsset: _rotatwionanimation,
+                  fadetranction: _fadeanimation,
+                ),
+                SizedBox(height: 20),
+                Textwidgets(slideAnimation: _animationslidee),
+                SizedBox(height: 20),
+                Selectcategories(
+                  leftanimation: _animationleft,
+                  rightanimation: _animationright,
+                ),
+                SizedBox(height: 10),
+                Detailsinfoconti(),
+                SizedBox(height: 30),
+              ],
+            ),
+          ),
+        ),
+      );
   }
 }

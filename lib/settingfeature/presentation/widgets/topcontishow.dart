@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 class Topcontishow extends StatelessWidget {
   final Animation<double> fadeanimationmainconti;
-  const Topcontishow({super.key,required this.fadeanimationmainconti});
+  const Topcontishow({super.key, required this.fadeanimationmainconti});
 
   @override
   Widget build(BuildContext context) {
@@ -15,7 +15,9 @@ class Topcontishow extends StatelessWidget {
         height: size.height * 0.17,
         child: Card(
           elevation: 5,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+          ),
           clipBehavior: Clip.antiAlias, // 🔥 important for gradient clipping
           child: Container(
             decoration: BoxDecoration(
@@ -45,9 +47,9 @@ class Topcontishow extends StatelessWidget {
                       ),
                     ),
                   ),
-      
+
                   const SizedBox(width: 12),
-      
+
                   // 🔹 Text Section
                   Expanded(
                     flex: 7,

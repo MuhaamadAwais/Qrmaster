@@ -16,7 +16,7 @@ class Toptext extends StatelessWidget {
           },
           child: Icon(Icons.arrow_back, color: Colors.black, size: 30),
         ),
-        SizedBox(width: 10),
+        SizedBox(width: 8),
         Text(
           "Privacy Policy",
           style: TextStyle(

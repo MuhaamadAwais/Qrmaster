@@ -1,22 +1,19 @@
 import 'dart:math';
-
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:provider/provider.dart';
 import 'package:scannerapp/privacypolicyfeatures/presentation/pages/privacypage.dart';
+import 'package:scannerapp/settingfeature/presentation/provider/settingprovider.dart';
 
 class Aboutwid extends StatefulWidget {
   final Animation<Offset> aboutanimation;
-  const Aboutwid({
-    super.key,
-    required this.aboutanimation,
-  });
+  const Aboutwid({super.key, required this.aboutanimation});
 
   @override
   State<Aboutwid> createState() => _AboutwidState();
 }
 
 class _AboutwidState extends State<Aboutwid> {
-  int selectindex = -1;
   @override
   Widget build(BuildContext context) {
     double width = MediaQuery.of(context).size.width;
@@ -173,9 +170,8 @@ class _AboutwidState extends State<Aboutwid> {
                       showDialog(
                         context: context,
                         builder: (context) {
-                          int localSelectedIndex = -1; // Local state for dialog
-                          return StatefulBuilder(
-                            builder: (context, setDialogState) {
+                          return Consumer<Settingprovider>(
+                            builder: (context, ratingprovider, child) {
                               return Dialog(
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(20),
@@ -271,17 +267,20 @@ class _AboutwidState extends State<Aboutwid> {
                                             children: List.generate(5, (index) {
                                               return GestureDetector(
                                                 onTap: () {
-                                                  setDialogState(() {
-                                                    localSelectedIndex =
-                                                        index + 1;
-                                                  });
+                                                  ratingprovider.rating(
+                                                    index + 1,
+                                                  );
                                                 },
                                                 child: Icon(
-                                                  index < localSelectedIndex
+                                                  index <
+                                                          ratingprovider
+                                                              .selectedIndex
                                                       ? Icons.star
                                                       : Icons.star_border,
                                                   color:
-                                                      index < localSelectedIndex
+                                                      index <
+                                                          ratingprovider
+                                                              .selectedIndex
                                                       ? Colors.amber
                                                       : Colors.grey.shade500,
                                                   size: 30,
@@ -305,36 +304,54 @@ class _AboutwidState extends State<Aboutwid> {
                                                 textAlign: TextAlign.start,
                                               ),
                                               SizedBox(height: 10),
-                                              Container(
+                                              SizedBox(
                                                 width: double.infinity,
                                                 height: height * 0.15,
-                                                decoration: BoxDecoration(
-                                                  color: Colors.white,
-                                                  borderRadius:
-                                                      BorderRadius.circular(20),
-                                                  border: Border.all(
-                                                    color: Colors.grey.shade400,
-                                                    width: 1.5,
-                                                  ),
-                                                ),
-                                                child: Padding(
-                                                  padding: const EdgeInsets.all(
-                                                    8.0,
-                                                  ),
-                                                  child: TextField(
-                                                    minLines: 1,
-                                                    maxLines: 4,
-                                                    maxLength: 50,
-                                                    decoration: InputDecoration(
-                                                      border: InputBorder.none,
-                                                      hintText:
-                                                          "Share your thoughts, suggestions, or report issues...",
-                                                      hintStyle: TextStyle(
-                                                        fontWeight:
-                                                            FontWeight.normal,
-                                                        fontSize: 14,
-                                                      ),
+                                                child: TextField(
+                                                  onChanged: (value) {
+                                                  ratingprovider.feedback(value);
+                                                  },
+                                                  // expands: true,
+                                                  minLines: 1,
+                                                  maxLines: 6,
+                                                  maxLength: 50,
+                                                  decoration: InputDecoration(
+                                                    hintText:
+                                                        "Share your thoughts,  suggestions, or report issues...",
+                                                    hintStyle: TextStyle(
+                                                      fontWeight:
+                                                          FontWeight.normal,
+                                                      fontSize: 14,
                                                     ),
+                                              
+                                                    enabledBorder:
+                                                        OutlineInputBorder(
+                                                          borderRadius:
+                                                              BorderRadius.circular(
+                                                                20,
+                                                              ),
+                                                          borderSide:
+                                                              BorderSide(
+                                                                color: Colors
+                                                                    .grey
+                                                                    .shade400,
+                                                                width: 1.5,
+                                                              ),
+                                                        ),
+                                              
+                                                    focusedBorder:
+                                                        OutlineInputBorder(
+                                                          borderRadius:
+                                                              BorderRadius.circular(
+                                                                20,
+                                                              ),
+                                                          borderSide:
+                                                              BorderSide(
+                                                                color: Colors
+                                                                    .green,
+                                                                width: 2,
+                                                              ),
+                                                        ),
                                                   ),
                                                 ),
                                               ),
@@ -346,9 +363,11 @@ class _AboutwidState extends State<Aboutwid> {
                                           padding: const EdgeInsets.all(8.0),
                                           child: GestureDetector(
                                             onTap: () {
-                                              // Handle submit feedback
+
+                                              print('Rating: ${ratingprovider.selectedIndex}');
+                                              print("feedback: ${ratingprovider.feedbacktext} ");
+                                              ratingprovider.reset();
                                               Navigator.pop(context);
-                                              // Add your submit logic here
                                             },
                                             child: Container(
                                               width: double.infinity,

@@ -3,15 +3,13 @@ import 'package:scannerapp/scanfeature/presentation/pages/modelscan.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class ScanStorage {
-
   static const String key = "scan_history";
 
   // 💾 SAVE
   static Future<void> saveScans(List<Modelscan> scans) async {
     final prefs = await SharedPreferences.getInstance();
 
-    List<String> data =
-        scans.map((e) => jsonEncode(e.toJson())).toList();
+    List<String> data = scans.map((e) => jsonEncode(e.toJson())).toList();
 
     await prefs.setStringList(key, data);
   }
@@ -24,9 +22,7 @@ class ScanStorage {
 
     if (data == null) return [];
 
-    return data
-        .map((e) => Modelscan.fromJson(jsonDecode(e)))
-        .toList();
+    return data.map((e) => Modelscan.fromJson(jsonDecode(e))).toList();
   }
 
   // 🗑 CLEAR

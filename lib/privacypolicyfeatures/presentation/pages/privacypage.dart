@@ -80,7 +80,6 @@ class _PrivacypageState extends State<Privacypage> {
                 SizedBox(height: 10),
                 Yourright(),
                 SizedBox(height: 10),
-        
                 Contentwid(),
                 SizedBox(height: 30),
               ],

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:scannerapp/scanfeature/presentation/pages/modelscan.dart';
-import 'package:scannerapp/scanfeature/presentation/pages/scanstorage.dart';
+import 'package:provider/provider.dart';
+import 'package:scannerapp/scanfeature/presentation/provider/scanprovider.dart';
 import 'package:scannerapp/scanfeature/presentation/widgets/camerapreviewid.dart';
 import 'package:scannerapp/scanfeature/presentation/widgets/hiostorywid.dart';
 import 'package:scannerapp/scanfeature/presentation/widgets/startscanningconti.dart';
@@ -13,37 +13,39 @@ class Scanpage extends StatefulWidget {
   State<Scanpage> createState() => _ScanpageState();
 }
 
-List<Modelscan> scanHistory = [];
-
 class _ScanpageState extends State<Scanpage> with TickerProviderStateMixin {
   late AnimationController _iconsanimationController;
   late AnimationController _textsanimationController;
+
   late Animation<double> _iconsanimation;
   late Animation<double> _textsanimation;
-  void loadData() async {
-    final data = await ScanStorage.loadScans();
-    setState(() {
-      scanHistory = data;
-    });
-  }
 
   @override
   void initState() {
     super.initState();
-    loadData();
 
+    // Load provider data
+    Future.microtask(() {
+      Provider.of<Scanprovider>(context, listen: false).loadScans();
+    });
+
+    // Animation controllers
     _iconsanimationController = AnimationController(
       vsync: this,
-      duration: Duration(milliseconds: 350),
+      duration: const Duration(milliseconds: 350),
     );
+
     _textsanimationController = AnimationController(
       vsync: this,
-      duration: Duration(milliseconds: 350),
+      duration: const Duration(milliseconds: 350),
     );
+
+    // Animations
     _iconsanimation = Tween<double>(
       begin: -1,
       end: 1,
     ).animate(_iconsanimationController);
+
     _textsanimation = Tween<double>(
       begin: -1,
       end: 1,
@@ -72,12 +74,10 @@ class _ScanpageState extends State<Scanpage> with TickerProviderStateMixin {
               color: Colors.white,
               borderRadius: BorderRadius.circular(10),
             ),
-            child: Center(
-              child: Icon(Icons.qr_code, color: Colors.green.shade500),
-            ),
+            child: Icon(Icons.qr_code, color: Colors.green.shade500),
           ),
         ),
-        title: Text(
+        title: const Text(
           "QR Master",
           style: TextStyle(
             fontSize: 18,
@@ -86,21 +86,19 @@ class _ScanpageState extends State<Scanpage> with TickerProviderStateMixin {
           ),
         ),
         actions: [
-          Padding(
-            padding: EdgeInsets.only(right: 10),
-            child: IconButton(
-              onPressed: () {
-                Navigator.of(
-                  context,
-                ).push(MaterialPageRoute(builder: (context) => Settingpage()));
-              },
-              icon: Icon(Icons.settings_outlined, color: Colors.white),
-            ),
+          IconButton(
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(builder: (context) => const Settingpage()),
+              );
+            },
+            icon: const Icon(Icons.settings_outlined, color: Colors.white),
           ),
         ],
       ),
 
       backgroundColor: Colors.white,
+
       body: SafeArea(
         child: SingleChildScrollView(
           child: Column(
@@ -109,18 +107,29 @@ class _ScanpageState extends State<Scanpage> with TickerProviderStateMixin {
                 iconanimation: _iconsanimation,
                 textsanimation: _textsanimation,
               ),
-              SizedBox(height: 10),
+
+              const SizedBox(height: 10),
+
+              // Add scan
               Startscanningconti(
-                onScan: (String result) {
-                  setState(() {
-                    scanHistory.add(Modelscan(result: result));
-                  });
-                  ScanStorage.saveScans(scanHistory);
+                onScan: (result) {
+                  Provider.of<Scanprovider>(
+                    context,
+                    listen: false,
+                  ).addScan(result);
                 },
               ),
-              SizedBox(height: 10),
-              Hiostorywid(scans: scanHistory),
-              SizedBox(height: 0),
+
+              const SizedBox(height: 10),
+
+              // History (optimized with Consumer)
+              Consumer<Scanprovider>(
+                builder: (context, provider, child) {
+                  return Hiostorywid(scans: provider.scanHistory);
+                },
+              ),
+
+              const SizedBox(height: 10),
             ],
           ),
         ),

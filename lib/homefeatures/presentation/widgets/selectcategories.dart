@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:scannerapp/generatefeature/presentation/pages/generatepages.dart';
+import 'package:scannerapp/homefeatures/presentation/provider/homeprovider.dart';
 import 'package:scannerapp/scanfeature/presentation/pages/scanpage.dart';
 
 class Selectcategories extends StatefulWidget {
@@ -16,14 +18,15 @@ class Selectcategories extends StatefulWidget {
 }
 
 class _SelectcategoriesState extends State<Selectcategories> {
-  bool hover = false;
   @override
   Widget build(BuildContext context) {
     double width = MediaQuery.of(context).size.width;
     double height = MediaQuery.of(context).size.height;
+    final provider = Provider.of<homeprovider>(context);
     return Column(
       children: [
         selectdesign(
+          0,
           width,
           height * 0.2,
           Icons.qr_code_outlined,
@@ -33,14 +36,17 @@ class _SelectcategoriesState extends State<Selectcategories> {
           "codes for text,URLs,",
           "and more",
           () {
-            Navigator.of(
-              context,
-            ).pushAndRemoveUntil(MaterialPageRoute(builder: (context) => Generatepages(),),(route) => false,);
+            Navigator.of(context).pushAndRemoveUntil(
+              MaterialPageRoute(builder: (context) => Generatepages()),
+              (route) => false,
+            );
           },
           widget.leftanimation,
+          provider,
         ),
 
         selectdesign(
+          1,
           width,
           height * 0.2,
           Icons.crop_free,
@@ -50,17 +56,20 @@ class _SelectcategoriesState extends State<Selectcategories> {
           "decode QR codes with,",
           "your camera ",
           () {
-            Navigator.of(
-              context,
-            ).pushAndRemoveUntil(MaterialPageRoute(builder: (context) => Scanpage()),(route) => false,);
+            Navigator.of(context).pushAndRemoveUntil(
+              MaterialPageRoute(builder: (context) => Scanpage()),
+              (route) => false,
+            );
           },
           widget.rightanimation,
+          provider,
         ),
       ],
     );
   }
 
   Widget selectdesign(
+    int index,
     double wid,
     double hei,
     IconData iconconti,
@@ -71,18 +80,23 @@ class _SelectcategoriesState extends State<Selectcategories> {
     String fifthtext,
     VoidCallback ontab,
     Animation<Offset> animation,
+    homeprovider provider,
   ) {
-    bool isHovering = false;
+    bool isHovering = provider.hoverIndex == index;
 
     return StatefulBuilder(
       builder: (context, setState) {
         return Padding(
           padding: const EdgeInsets.all(8.0),
           child: MouseRegion(
-            onEnter: (_) => setState(() => isHovering = true),
-            onExit: (_) => setState(() => isHovering = false),
+            onEnter: (event) => provider.setHove(index),
+            onExit: (event) => provider.clearHove(),
             child: GestureDetector(
-              onTap: ontab,
+              onTap: () {
+                provider.setselected(index);
+                ontab();
+              },
+
               onTapDown: (_) =>
                   setState(() => isHovering = true), // 📱 mobile press
               onTapUp: (_) => setState(() => isHovering = false),

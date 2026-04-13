@@ -3,11 +3,7 @@ import 'package:scannerapp/scanfeature/presentation/widgets/scanscreen.dart';
 
 class Startscanningconti extends StatelessWidget {
   final Function(String) onScan;
-
-  const Startscanningconti({
-    super.key,
-    required this.onScan,
-  });
+  const Startscanningconti({super.key, required this.onScan});
 
   @override
   Widget build(BuildContext context) {
@@ -17,13 +13,12 @@ class Startscanningconti extends StatelessWidget {
       padding: const EdgeInsets.all(8.0),
       child: GestureDetector(
         onTap: () async {
-          final result = await Navigator.of(context).push(
-            MaterialPageRoute(builder: (context) => ScanScreen()),
-          );
+          final result = await Navigator.of(
+            context,
+          ).push(MaterialPageRoute(builder: (context) => ScanScreen()));
 
-          // ✅ FIXED CONDITION
           if (result != null) {
-            onScan(result); // 🔥 send result back
+            onScan(result); 
           }
         },
         child: Container(

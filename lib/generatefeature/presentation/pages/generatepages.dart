@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:provider/provider.dart';
+import 'package:scannerapp/generatefeature/presentation/provider/qr_provider.dart';
 import 'package:scannerapp/generatefeature/presentation/widgets/maindesignwid.dart';
 import 'package:scannerapp/generatefeature/presentation/widgets/qrganeratewid.dart';
 import 'package:scannerapp/generatefeature/presentation/widgets/texttopwid.dart';
@@ -19,7 +21,6 @@ class _GeneratepagesState extends State<Generatepages>
   late Animation<Offset> textanimation;
   late Animation<Offset> fieldsanimation;
 
-  String qrData = "";
 
   @override
   void initState() {
@@ -55,10 +56,8 @@ class _GeneratepagesState extends State<Generatepages>
 
   @override
   Widget build(BuildContext context) {
-    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
-       statusBarColor: Colors.transparent
-,
-    ));
+
+    var provider=context.watch<QrProvider>();
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.green.shade500,
@@ -106,15 +105,15 @@ class _GeneratepagesState extends State<Generatepages>
                     padding: const EdgeInsets.all(8.0),
                     child: Texttopwid(textanimation: textanimation),
                   ),
+              // generate data
                   Maindesignwid(
                     textfieldanimation: fieldsanimation,
-                    onGenerate: (value) {
-                      setState(() {
-                        qrData = value;
-                      });
+                    onGenerate: 
+                    (value){
+                      context.read<QrProvider>().generateQr(value);
                     },
                   ),
-                  if (qrData.isNotEmpty) QrGenerateWid(data: qrData),
+                  if (provider.isNotEmpty) QrGenerateWid(data: provider.qrdata),
                   SizedBox(height: 30),
                 ],
               ),

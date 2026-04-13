@@ -21,7 +21,6 @@ class _DesigncontiState extends State<Designconti> {
     return SizedBox(
       width: width * 0.37,
       height: height * 0.17,
-
       child: Stack(
         clipBehavior: Clip.none,
         children: [

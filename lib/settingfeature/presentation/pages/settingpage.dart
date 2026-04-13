@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:scannerapp/homefeatures/presentation/pages/homepage.dart';
 import 'package:scannerapp/main.dart';
 import 'package:scannerapp/settingfeature/presentation/widgets/aboutwid.dart';
-import 'package:scannerapp/settingfeature/presentation/widgets/apperancewid.dart';
 import 'package:scannerapp/settingfeature/presentation/widgets/datamanagment.dart';
 import 'package:scannerapp/settingfeature/presentation/widgets/endtextwid.dart';
 import 'package:scannerapp/settingfeature/presentation/widgets/topcontishow.dart';
@@ -99,59 +97,58 @@ class _SettingpageState extends State<Settingpage>
 
   @override
   Widget build(BuildContext context) {
-    return  Scaffold(
-        backgroundColor: Colors.white,
-        appBar: AppBar(
-          backgroundColor: Colors.green.shade500,
-          leading: Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Container(
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: Center(
-                child: Icon(Icons.qr_code, color: Colors.green.shade500),
-              ),
-      
-            ),
-          ),
-          title: Text(
-            "QR Master",
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
+    return Scaffold(
+      backgroundColor: Colors.white,
+      appBar: AppBar(
+        backgroundColor: Colors.green.shade500,
+        leading: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Container(
+            decoration: BoxDecoration(
               color: Colors.white,
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Center(
+              child: Icon(Icons.qr_code, color: Colors.green.shade500),
             ),
           ),
-          actions: [
-            Padding(
-              padding: EdgeInsets.only(right: 10),
-              child: IconButton(
-                onPressed: () {},
-                icon: Icon(Icons.settings_outlined, color: Colors.white),
-              ),
-            ),
-      
-            
-          ],
-      
         ),
-        body: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Column(
-              children: [
-                Center(
-                  child: FadeTransition(
-                    opacity: _fadeanimationtext,
+        title: Text(
+          "QR Master",
+          style: TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.bold,
+            color: Colors.white,
+          ),
+        ),
+        actions: [
+          Padding(
+            padding: EdgeInsets.only(right: 10),
+            child: IconButton(
+              onPressed: () {},
+              icon: Icon(Icons.settings_outlined, color: Colors.white),
+            ),
+          ),
+        ],
+      ),
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Column(
+            children: [
+              Center(
+                child: FadeTransition(
+                  opacity: _fadeanimationtext,
+                  child: Padding(
+                    padding: const EdgeInsets.all(8.0),
                     child: Row(
                       children: [
                         SizedBox(height: 20),
                         GestureDetector(
                           onTap: () {
                             Navigator.of(context).pushAndRemoveUntil(
-                              MaterialPageRoute(builder: (context) => MyApp()),(route) => false,
+                              MaterialPageRoute(builder: (context) => MyApp()),
+                              (route) => false,
                             );
                           },
                           child: Icon(
@@ -160,7 +157,7 @@ class _SettingpageState extends State<Settingpage>
                             size: 30,
                           ),
                         ),
-                        SizedBox(width: 10),
+                        SizedBox(width: 8),
                         Text(
                           "Settings",
                           style: TextStyle(
@@ -173,21 +170,22 @@ class _SettingpageState extends State<Settingpage>
                     ),
                   ),
                 ),
-                SizedBox(height: 10),
-                Topcontishow(fadeanimationmainconti: _fadeanimationconti,),
-                SizedBox(height: 5),
-                // Apperancewid(apperanceanimation: _apperanceslideanimation),
-                SizedBox(height: 5),
-                Datamanagment(dataanimation: _datalideanimation),
-                SizedBox(height: 5),
-                Aboutwid(aboutanimation: _aboutslideanimation),
-                SizedBox(height: 15),
-                Endtextwid(),
-                SizedBox(height: 30),
-              ],
-            ),
+              ),
+              SizedBox(height: 10),
+              Topcontishow(fadeanimationmainconti: _fadeanimationconti),
+              SizedBox(height: 5),
+              // Apperancewid(apperanceanimation: _apperanceslideanimation),
+              SizedBox(height: 5),
+              Datamanagment(dataanimation: _datalideanimation),
+              SizedBox(height: 5),
+              Aboutwid(aboutanimation: _aboutslideanimation),
+              SizedBox(height: 15),
+              Endtextwid(),
+              SizedBox(height: 30),
+            ],
           ),
         ),
+      ),
     );
   }
 }

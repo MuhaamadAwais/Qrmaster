@@ -51,9 +51,8 @@ class _DatamanagmentState extends State<Datamanagment> {
 
                     TextButton(
                       onPressed: () async {
-                       await ScanStorage.clearScans();
+                        await ScanStorage.clearScans();
                         Navigator.of(context).pop();
-
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
                             behavior: SnackBarBehavior.floating,
@@ -63,7 +62,6 @@ class _DatamanagmentState extends State<Datamanagment> {
                             ),
                             dismissDirection: DismissDirection.up,
                             duration: const Duration(seconds: 2),
-
                             content: Text("Delete all history"),
                           ),
                         );

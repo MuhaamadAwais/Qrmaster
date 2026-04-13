@@ -21,18 +21,20 @@ class _ScanScreenState extends State<ScanScreen> {
 
   void _onQRViewCreated(QRViewController controller) {
     this.controller = controller;
-
     controller.scannedDataStream.listen((scanData) {
       controller.pauseCamera();
-      Navigator.pop(context,scanData.code);
-          });
+      Navigator.pop(context, scanData.code);
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Scan QR Code",style: TextStyle(color: Colors.white,fontWeight: FontWeight.bold),),
+        title: const Text(
+          "Scan QR Code",
+          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+        ),
         backgroundColor: Colors.green,
       ),
       body: Column(
@@ -52,19 +54,6 @@ class _ScanScreenState extends State<ScanScreen> {
               ),
             ),
           ),
-
-          // /// 📄 Result Section
-          // Expanded(
-          //   flex: 1,
-          //   child: Center(
-          //     child: (result != null)
-          //         ? Text(
-          //             "Result: ${result!.code}",
-          //             style: const TextStyle(fontSize: 16),
-          //           )
-          //         : const Text("Scan a code"),
-          //   ),
-          // ),
         ],
       ),
     );

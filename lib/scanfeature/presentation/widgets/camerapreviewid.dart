@@ -26,8 +26,7 @@ class Camerapreviewid extends StatelessWidget {
             FadeTransition(
               opacity: iconanimation,
               child: Icon(
-                Icons.camera_alt_outlined,
-                
+                Icons.camera_alt_outlined,                
                 color: Colors.white70,
               ),
             ),

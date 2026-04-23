@@ -1,4 +1,4 @@
-package com.example.scannerapp
+package com.awais.scangen
 
 import io.flutter.embedding.android.FlutterActivity
 

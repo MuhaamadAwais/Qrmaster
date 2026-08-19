@@ -5,22 +5,15 @@ import 'package:scannerapp/scanfeature/presentation/widgets/listhistory.dart';
 class Hiostorywid extends StatelessWidget {
   final List<Modelscan> scans;
 
-  const Hiostorywid({super.key,required this.scans});
+  const Hiostorywid({super.key, required this.scans});
 
   @override
   Widget build(BuildContext context) {
     double height = MediaQuery.of(context).size.height;
     return Container(
       width: double.infinity,
-      height: height * 0.4,
-      decoration: BoxDecoration(
-        color: Colors.white,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.15),
-            blurRadius: 10,
-            offset: const Offset(0, -3),
-          ),
+
+      decoration: BoxDecoration(color: Colors.white, boxShadow: [
         ],
       ),
       child: Column(
@@ -43,11 +36,9 @@ class Hiostorywid extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 10),
-          Expanded(
-            child: scans.isNotEmpty
-                ? Listhistory(scans: scans)
-                : _buildEmptyState(),
-          ),
+          scans.isNotEmpty
+              ? Listhistory(scans: scans)
+              : _buildEmptyState(),
         ],
       ),
     );

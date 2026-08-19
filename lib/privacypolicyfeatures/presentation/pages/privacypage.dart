@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:scannerapp/privacypolicyfeatures/presentation/widgets/cameraperwid.dart';
-import 'package:scannerapp/privacypolicyfeatures/presentation/widgets/contentwid.dart';
 import 'package:scannerapp/privacypolicyfeatures/presentation/widgets/datasecurity.dart';
 import 'package:scannerapp/privacypolicyfeatures/presentation/widgets/firsttext.dart';
 import 'package:scannerapp/privacypolicyfeatures/presentation/widgets/informationwid.dart';
@@ -9,7 +8,6 @@ import 'package:scannerapp/privacypolicyfeatures/presentation/widgets/thirdparty
 import 'package:scannerapp/privacypolicyfeatures/presentation/widgets/toptext.dart';
 import 'package:scannerapp/privacypolicyfeatures/presentation/widgets/yourright.dart';
 import 'package:scannerapp/settingfeature/presentation/pages/settingpage.dart';
-
 
 class Privacypage extends StatefulWidget {
   const Privacypage({super.key});
@@ -39,25 +37,28 @@ class _PrivacypageState extends State<Privacypage> {
         ),
         title: Text(
           "QR Master",
-          style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
+          style: TextStyle(
+            fontWeight: FontWeight.w700,
+            color: Colors.white,
+            fontSize: 18,
+          ),
         ),
         actions: [
           Padding(
             padding: EdgeInsets.only(right: 10),
             child: IconButton(
               onPressed: () {
-                Navigator.of(context).push(
-                  MaterialPageRoute(builder: (context) => Settingpage()),
-                );
+                Navigator.of(
+                  context,
+                ).push(MaterialPageRoute(builder: (context) => Settingpage()));
               },
               icon: Icon(Icons.settings_outlined, color: Colors.white),
             ),
           ),
         ],
       ),
-    
-      body: SafeArea
-      (
+
+      body: SafeArea(
         child: SingleChildScrollView(
           child: Padding(
             padding: const EdgeInsets.all(8.0),
@@ -65,22 +66,20 @@ class _PrivacypageState extends State<Privacypage> {
               children: [
                 SizedBox(height: 20),
                 Toptext(),
-                SizedBox(height: 10),
+                SizedBox(height: 5),
                 Firsttext(),
-                SizedBox(height: 20),
+                SizedBox(height: 10),
                 Informationwid(),
-                SizedBox(height: 10),
+                SizedBox(height: 5),
                 Datasecurity(),
-                SizedBox(height: 10),
+                SizedBox(height: 5),
                 Localwid(),
-                SizedBox(height: 10),
+                SizedBox(height: 05),
                 Thirdpartywid(),
-                SizedBox(height: 10),
+                SizedBox(height: 05),
                 Cameraperwid(),
-                SizedBox(height: 10),
+                SizedBox(height: 05),
                 Yourright(),
-                SizedBox(height: 10),
-                Contentwid(),
                 SizedBox(height: 30),
               ],
             ),

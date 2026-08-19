@@ -8,15 +8,15 @@ class Thirdpartywid extends StatelessWidget {
     double width = MediaQuery.of(context).size.width;
     double height = MediaQuery.of(context).size.height;
     return Card(
-      elevation: 5,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      elevation: 3,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
       child: Container(
         width: width,
-        height: height * 0.3,
+        height: height * 0.25,
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(width: 2, color: Colors.green.withOpacity(0.25)),
+          borderRadius: BorderRadius.circular(15),
+          border: Border.all(width: 1, color: Colors.green),
         ),
         child: Padding(
           padding: const EdgeInsets.all(8.0),
@@ -27,8 +27,8 @@ class Thirdpartywid extends StatelessWidget {
               Column(
                 children: [
                   Container(
-                    width: width * 0.2,
-                    height: height * 0.09,
+                    width: width * 0.15,
+                    height:width * 0.15,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(20),
                       color: Colors.green.withOpacity(0.25),
@@ -36,7 +36,7 @@ class Thirdpartywid extends StatelessWidget {
                     child: Icon(
                       Icons.share_outlined,
                       color: Colors.green,
-                      size: 30,
+                      size: 24,
                     ),
                   ),
                 ],
@@ -47,8 +47,8 @@ class Thirdpartywid extends StatelessWidget {
                   Text(
                     "Third-Party Services",
                     style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 20,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 18,
                       color: Colors.black,
                     ),
                   ),
@@ -56,32 +56,32 @@ class Thirdpartywid extends StatelessWidget {
                   SizedBox(height: 5),
                   Text(
                     "QR Master does not use any",
-                    style: TextStyle(color: Colors.black, fontSize: 15),
+                    style: TextStyle(color: Colors.black, fontSize: 14),
                   ),
 
                   Text(
                     "third-party analytics, tracking,",
-                    style: TextStyle(color: Colors.black, fontSize: 15),
+                    style: TextStyle(color: Colors.black, fontSize: 14),
                   ),
 
                   Text(
                     "or advertising services. The",
-                    style: TextStyle(color: Colors.black, fontSize: 15),
+                    style: TextStyle(color: Colors.black, fontSize: 14),
                   ),
 
                   Text(
                     "app functions entirely offline",
-                    style: TextStyle(color: Colors.black, fontSize: 15),
+                    style: TextStyle(color: Colors.black, fontSize: 14),
                   ),
 
                   Text(
                     "after initial load, ensuring",
-                    style: TextStyle(color: Colors.black, fontSize: 15),
+                    style: TextStyle(color: Colors.black, fontSize: 14),
                   ),
 
                   Text(
                     "complete privacy.",
-                    style: TextStyle(color: Colors.black, fontSize: 15),
+                    style: TextStyle(color: Colors.black, fontSize: 14),
                   ),
                 ],
               ),

@@ -28,7 +28,7 @@ class _SelectcategoriesState extends State<Selectcategories> {
         selectdesign(
           0,
           width * 0.9,
-          height * 0.15,
+          height * 0.14,
           Icons.qr_code_outlined,
           "Generate QR",
           "code",
@@ -48,7 +48,7 @@ class _SelectcategoriesState extends State<Selectcategories> {
         selectdesign(
           1,
           width * 0.9,
-          height * 0.15,
+          height * 0.14,
           Icons.crop_free,
           "Scan QR ",
           "Code",
@@ -109,7 +109,7 @@ class _SelectcategoriesState extends State<Selectcategories> {
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    elevation: isHovering ? 8 : 4, // 🔥 works now
+                    elevation: isHovering ? 6 : 3, // 🔥 works now
                     child: Stack(
                       children: [
                         Container(

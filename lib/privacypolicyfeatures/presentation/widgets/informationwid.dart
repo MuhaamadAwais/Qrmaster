@@ -8,15 +8,15 @@ class Informationwid extends StatelessWidget {
     double width = MediaQuery.of(context).size.width;
     double height = MediaQuery.of(context).size.height;
     return Card(
-      elevation: 5,
+      elevation: 3,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       child: Container(
         width: width,
-        height: height * 0.35,
+        height: height * 0.3,
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(width: 2, color: Colors.green.withOpacity(0.25)),
+          borderRadius: BorderRadius.circular(15),
+          border: Border.all(width: 1, color: Colors.green),
         ),
         child: Padding(
           padding: const EdgeInsets.all(8.0),
@@ -27,8 +27,8 @@ class Informationwid extends StatelessWidget {
               Column(
                 children: [
                   Container(
-                    width: width * 0.2,
-                    height: height * 0.09,
+                    width: width * 0.15,
+                    height: width * 0.15,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(20),
                       color: Colors.green.withOpacity(0.25),
@@ -36,7 +36,7 @@ class Informationwid extends StatelessWidget {
                     child: Icon(
                       Icons.remove_red_eye_outlined,
                       color: Colors.green,
-                      size: 30,
+                      size: 24,
                     ),
                   ),
                 ],
@@ -47,8 +47,8 @@ class Informationwid extends StatelessWidget {
                   Text(
                     "Information We Collect",
                     style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 20,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 18,
                       color: Colors.black,
                     ),
                   ),
@@ -56,47 +56,48 @@ class Informationwid extends StatelessWidget {
                   SizedBox(height: 5),
                   Text(
                     "QR Master operates primarily",
-                    style: TextStyle(color: Colors.black, fontSize: 15),
+
+                    style: TextStyle(color: Colors.black, fontSize: 14),
                   ),
 
                   Text(
                     "as a local application. We do",
-                    style: TextStyle(color: Colors.black, fontSize: 15),
+                    style: TextStyle(color: Colors.black, fontSize: 14),
                   ),
 
                   Text(
                     "not collect or transmit",
-                    style: TextStyle(color: Colors.black, fontSize: 15),
+                    style: TextStyle(color: Colors.black, fontSize: 14),
                   ),
 
                   Text(
                     "personal information. All QR",
-                    style: TextStyle(color: Colors.black, fontSize: 15),
+                    style: TextStyle(color: Colors.black, fontSize: 14),
                   ),
 
                   Text(
                     "codes generated and scanned",
-                    style: TextStyle(color: Colors.black, fontSize: 15),
+                    style: TextStyle(color: Colors.black, fontSize: 14),
                   ),
 
                   Text(
                     "are processed locally on your",
-                    style: TextStyle(color: Colors.black, fontSize: 15),
+                    style: TextStyle(color: Colors.black, fontSize: 14),
                   ),
 
                   Text(
                     "device. Scan history is stored",
-                    style: TextStyle(color: Colors.black, fontSize: 15),
+                    style: TextStyle(color: Colors.black, fontSize: 14),
                   ),
 
                   Text(
                     "only on your device and can",
-                    style: TextStyle(color: Colors.black, fontSize: 15),
+                    style: TextStyle(color: Colors.black, fontSize: 14),
                   ),
 
                   Text(
                     "be cleared at any time.",
-                    style: TextStyle(color: Colors.black, fontSize: 15),
+                    style: TextStyle(color: Colors.black, fontSize: 14),
                   ),
                 ],
               ),

@@ -30,7 +30,7 @@ class _DesigncontiState extends State<Designconti> {
               width: width * 0.37,
               height: height * 0.17,
               child: Card(
-                elevation: 4,
+                elevation: 2,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10),
                 ),

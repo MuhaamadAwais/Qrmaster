@@ -8,16 +8,16 @@ class Datasecurity extends StatelessWidget {
     double width = MediaQuery.of(context).size.width;
     double height = MediaQuery.of(context).size.height;
     return Card(
-      elevation: 5,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      elevation: 3,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
       color: Colors.white,
       child: Container(
         width: width,
-        height: height * 0.35,
+        height: height * 0.3,
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(width: 2, color: Colors.green.withOpacity(0.25)),
+          borderRadius: BorderRadius.circular(15),
+          border: Border.all(width: 1, color: Colors.green),
         ),
         child: Padding(
           padding: const EdgeInsets.all(8.0),
@@ -28,8 +28,8 @@ class Datasecurity extends StatelessWidget {
               Column(
                 children: [
                   Container(
-                    width: width * 0.2,
-                    height: height * 0.09,
+                    width: width * 0.15,
+                    height:width * 0.15,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(20),
                       color: Colors.green.withOpacity(0.25),
@@ -37,7 +37,7 @@ class Datasecurity extends StatelessWidget {
                     child: Icon(
                       Icons.lock_outline,
                       color: Colors.green,
-                      size: 30,
+                      size: 24,
                     ),
                   ),
                 ],
@@ -48,8 +48,8 @@ class Datasecurity extends StatelessWidget {
                   Text(
                     "Data Security",
                     style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 20,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 18,
                       color: Colors.black,
                     ),
                   ),
@@ -57,47 +57,47 @@ class Datasecurity extends StatelessWidget {
                   SizedBox(height: 5),
                   Text(
                     "Your data security is our",
-                    style: TextStyle(color: Colors.black, fontSize: 15),
+                    style: TextStyle(color: Colors.black, fontSize: 14),
                   ),
 
                   Text(
                     "priority. All generated QR",
-                    style: TextStyle(color: Colors.black, fontSize: 15),
+                    style: TextStyle(color: Colors.black, fontSize: 14),
                   ),
 
                   Text(
                     "codes and scan history are",
-                    style: TextStyle(color: Colors.black, fontSize: 15),
+                    style: TextStyle(color: Colors.black, fontSize: 14),
                   ),
 
                   Text(
                     "stored locally on your device",
-                    style: TextStyle(color: Colors.black, fontSize: 15),
+                    style: TextStyle(color: Colors.black, fontSize: 14),
                   ),
 
                   Text(
                     "using secure browser storage",
-                    style: TextStyle(color: Colors.black, fontSize: 15),
+                    style: TextStyle(color: Colors.black, fontSize: 14),
                   ),
 
                   Text(
                     "We do not have access to this",
-                    style: TextStyle(color: Colors.black, fontSize: 15),
+                    style: TextStyle(color: Colors.black, fontSize: 14),
                   ),
 
                   Text(
                     "data, and it never leaves your",
-                    style: TextStyle(color: Colors.black, fontSize: 15),
+                    style: TextStyle(color: Colors.black, fontSize: 14),
                   ),
 
                   Text(
                     "device unless you explicitly",
-                    style: TextStyle(color: Colors.black, fontSize: 15),
+                    style: TextStyle(color: Colors.black, fontSize: 14),
                   ),
 
                   Text(
                     "share it.",
-                    style: TextStyle(color: Colors.black, fontSize: 15),
+                    style: TextStyle(color: Colors.black, fontSize: 14),
                   ),
                 ],
               ),

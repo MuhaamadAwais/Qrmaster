@@ -11,12 +11,12 @@ class Topcontishow extends StatelessWidget {
     return FadeTransition(
       opacity: fadeanimationmainconti,
       child: SizedBox(
-        width: size.width,
-        height: size.height * 0.17,
+        width: size.width*0.9,
+        height: size.height * 0.15,
         child: Card(
-          elevation: 5,
+          elevation: 4,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(10),
           ),
           clipBehavior: Clip.antiAlias, // 🔥 important for gradient clipping
           child: Container(
@@ -42,7 +42,7 @@ class Topcontishow extends StatelessWidget {
                       ),
                       child: const Icon(
                         Icons.qr_code_2_outlined,
-                        size: 50,
+                        size: 40,
                         color: Colors.green,
                       ),
                     ),
@@ -62,14 +62,14 @@ class Topcontishow extends StatelessWidget {
                           "QR Master",
                           style: TextStyle(
                             color: Colors.white,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 24, // 🔥 reduced for better fit
+                            fontWeight: FontWeight.w700,
+                            fontSize: 20, // 🔥 reduced for better fit
                           ),
                         ),
                         SizedBox(height: 5),
                         Text(
                           "Fast, secure & easy QR solution",
-                          style: TextStyle(color: Colors.white70, fontSize: 14),
+                          style: TextStyle(color: Colors.white70, fontSize: 12),
                         ),
                       ],
                     ),

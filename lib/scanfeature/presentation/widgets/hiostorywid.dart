@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:scannerapp/scanfeature/presentation/pages/modelscan.dart';
-import 'package:scannerapp/scanfeature/presentation/widgets/historyydes.dart';
 import 'package:scannerapp/scanfeature/presentation/widgets/listhistory.dart';
 
 class Hiostorywid extends StatelessWidget {

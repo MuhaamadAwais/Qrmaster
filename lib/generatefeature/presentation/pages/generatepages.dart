@@ -21,7 +21,6 @@ class _GeneratepagesState extends State<Generatepages>
   late Animation<Offset> textanimation;
   late Animation<Offset> fieldsanimation;
 
-
   @override
   void initState() {
     super.initState();
@@ -56,8 +55,7 @@ class _GeneratepagesState extends State<Generatepages>
 
   @override
   Widget build(BuildContext context) {
-
-    var provider=context.watch<QrProvider>();
+    var provider = context.watch<QrProvider>();
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.green.shade500,
@@ -75,7 +73,11 @@ class _GeneratepagesState extends State<Generatepages>
         ),
         title: Text(
           "QR Master",
-          style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
+          style: TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.w700,
+            color: Colors.white,
+          ),
         ),
         actions: [
           Padding(
@@ -105,14 +107,15 @@ class _GeneratepagesState extends State<Generatepages>
                     padding: const EdgeInsets.all(8.0),
                     child: Texttopwid(textanimation: textanimation),
                   ),
-              // generate data
+                  // generate data
                   Maindesignwid(
                     textfieldanimation: fieldsanimation,
-                    onGenerate: 
-                    (value){
+                    onGenerate: (value) {
                       context.read<QrProvider>().generateQr(value);
                     },
                   ),
+
+                  SizedBox(height: 20),
                   if (provider.isNotEmpty) QrGenerateWid(data: provider.qrdata),
                   SizedBox(height: 30),
                 ],

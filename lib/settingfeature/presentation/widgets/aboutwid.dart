@@ -29,31 +29,31 @@ class _AboutwidState extends State<Aboutwid> {
               "About",
               style: TextStyle(
                 color: Colors.grey.shade500,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.w700,
                 fontSize: 16,
               ),
             ),
           ),
           Card(
-            elevation: 5,
+            elevation: 2,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: BorderRadius.circular(10),
             ),
             child: Container(
-              width: width,
+              width: width*0.9,
               height: height * 0.35,
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(10),
                 color: Colors.white,
               ),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
                   Container(
-                    width: width,
+                    width: width*0.9,
                     height: height * 0.1,
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(20),
+                      borderRadius: BorderRadius.circular(10),
                       color: Colors.white,
                     ),
                     child: Padding(
@@ -66,14 +66,14 @@ class _AboutwidState extends State<Aboutwid> {
                               width: width * 0.17,
                               height: height * 0.7,
                               decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(20),
+                                borderRadius: BorderRadius.circular(15),
                                 color: Colors.grey.withOpacity(0.25),
                               ),
                               child: Center(
                                 child: Icon(
                                   Icons.info_outline,
                                   color: Colors.green,
-                                  size: 30,
+                                  size: 24,
                                 ),
                               ),
                             ),
@@ -85,12 +85,12 @@ class _AboutwidState extends State<Aboutwid> {
                               "App Version",
                               style: TextStyle(
                                 color: Colors.black,
-                                fontSize: 18,
-                                fontWeight: FontWeight.bold,
+                                fontSize: 16,
+                                fontWeight: FontWeight.w700,
                               ),
                             ),
                           ),
-                          Expanded(flex: 2, child: Text("1.0.0")),
+                          Expanded(flex: 2, child: Text("1.1.0")),
                         ],
                       ),
                     ),
@@ -122,14 +122,14 @@ class _AboutwidState extends State<Aboutwid> {
                                 width: width * 0.17,
                                 height: height * 0.7,
                                 decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(20),
+                                  borderRadius: BorderRadius.circular(10),
                                   color: Colors.grey.withOpacity(0.25),
                                 ),
                                 child: Center(
                                   child: Icon(
                                     Icons.privacy_tip_outlined,
                                     color: Colors.green,
-                                    size: 30,
+                                    size: 24,
                                   ),
                                 ),
                               ),
@@ -141,8 +141,8 @@ class _AboutwidState extends State<Aboutwid> {
                                 "Privacy Policy",
                                 style: TextStyle(
                                   color: Colors.black,
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.bold,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w700,
                                 ),
                               ),
                             ),
@@ -152,6 +152,7 @@ class _AboutwidState extends State<Aboutwid> {
                                 quarterTurns: 2,
                                 child: Icon(
                                   Icons.arrow_back_ios,
+                                  size: 24,
                                   color: Colors.grey.withOpacity(0.25),
                                 ),
                               ),
@@ -527,14 +528,14 @@ class _AboutwidState extends State<Aboutwid> {
                               flex: 3,
                               child: Container(
                                 decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(20),
+                                  borderRadius: BorderRadius.circular(10),
                                   color: Colors.grey.withOpacity(0.25),
                                 ),
                                 child: Center(
                                   child: Icon(
                                     Icons.favorite_border_rounded,
                                     color: Colors.green,
-                                    size: 30,
+                                    size: 24,
                                   ),
                                 ),
                               ),
@@ -546,8 +547,8 @@ class _AboutwidState extends State<Aboutwid> {
                                 "Rate Us",
                                 style: TextStyle(
                                   color: Colors.black,
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.bold,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w700,
                                 ),
                               ),
                             ),
@@ -557,6 +558,7 @@ class _AboutwidState extends State<Aboutwid> {
                                 quarterTurns: 2,
                                 child: Icon(
                                   Icons.arrow_back_ios,
+                                  size: 24,
                                   color: Colors.grey.withOpacity(0.25),
                                 ),
                               ),

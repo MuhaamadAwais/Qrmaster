@@ -15,7 +15,7 @@ class Camerapreviewid extends StatelessWidget {
     double height = MediaQuery.of(context).size.height;
 
     return Container(
-      height: height * 0.4,
+      height: height * 0.35,
       width: double.infinity,
       decoration: BoxDecoration(color: Colors.black.withOpacity(0.7)),
       child: Center(
@@ -26,8 +26,9 @@ class Camerapreviewid extends StatelessWidget {
             FadeTransition(
               opacity: iconanimation,
               child: Icon(
-                Icons.camera_alt_outlined,                
+                Icons.camera_alt_outlined,
                 color: Colors.white70,
+                size: 24,
               ),
             ),
             SizedBox(height: 10),
@@ -36,24 +37,24 @@ class Camerapreviewid extends StatelessWidget {
               child: Text(
                 "Camera Preview",
                 style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 18,
+                  fontWeight: FontWeight.w600,
+                  fontSize: 16,
                   color: Colors.white70,
                 ),
               ),
             ),
             SizedBox(height: 100),
-            ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.green,
-                padding: EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-              ),
-              onPressed: () {},
-              child: Text(
-                "Tap to Start Scanning",
-                style: TextStyle(color: Colors.white, fontSize: 16),
-              ),
-            ),
+            // ElevatedButton(
+            //   style: ElevatedButton.styleFrom(
+            //     backgroundColor: Colors.green,
+            //     padding: EdgeInsets.symmetric(horizontal: 30, vertical: 12),
+            //   ),
+            //   onPressed: () {},
+            //   child: Text(
+            //     "Tap to Start Scanning",
+            //     style: TextStyle(color: Colors.white, fontSize: 14),
+            //   ),
+            // ),
           ],
         ),
       ),

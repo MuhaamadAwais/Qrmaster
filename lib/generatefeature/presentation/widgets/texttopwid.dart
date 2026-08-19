@@ -12,8 +12,8 @@ class Texttopwid extends StatelessWidget {
         "Select QR Type",
         style: TextStyle(
           color: Colors.black,
-          fontWeight: FontWeight.bold,
-          fontSize: 18,
+          fontWeight: FontWeight.w700,
+          fontSize: 16,
         ),
       ),
     );

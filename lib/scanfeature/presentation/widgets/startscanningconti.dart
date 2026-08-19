@@ -7,6 +7,7 @@ class Startscanningconti extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+  double width = MediaQuery.of(context).size.width;
     double height = MediaQuery.of(context).size.height;
 
     return Padding(
@@ -22,15 +23,16 @@ class Startscanningconti extends StatelessWidget {
           }
         },
         child: Container(
-          height: height * 0.08,
-          width: double.infinity,
+          
+          height: height * 0.075,
+          width: width*0.85,
           decoration: BoxDecoration(
             gradient: LinearGradient(
               colors: [Colors.green, Colors.green.shade900],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(10),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -38,15 +40,15 @@ class Startscanningconti extends StatelessWidget {
               Icon(
                 Icons.qr_code_scanner_outlined,
                 color: Colors.white,
-                size: 30,
+                size: 24,
               ),
               SizedBox(width: 10),
               Text(
                 "Start Scanning",
                 style: TextStyle(
-                  fontSize: 18,
+                  fontSize: 16,
                   color: Colors.white,
-                  fontWeight: FontWeight.bold,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
             ],

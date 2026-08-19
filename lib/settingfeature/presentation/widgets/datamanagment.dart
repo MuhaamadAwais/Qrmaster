@@ -25,7 +25,7 @@ class _DatamanagmentState extends State<Datamanagment> {
               "Data Managment",
               style: TextStyle(
                 color: Colors.grey.shade500,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.w700,
                 fontSize: 16,
               ),
             ),
@@ -36,7 +36,7 @@ class _DatamanagmentState extends State<Datamanagment> {
                 context: context,
                 builder: (context) => AlertDialog(
                   backgroundColor: Colors.white,
-                  elevation: 5,
+                  elevation: 4,
                   title: Text("Clear History"),
                   content: Text(
                     "Are you sure you want ton delete all history?",
@@ -73,15 +73,15 @@ class _DatamanagmentState extends State<Datamanagment> {
               );
             },
             child: Card(
-              elevation: 5,
+              elevation: 2,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(10),
               ),
               child: Container(
-                width: width,
+                width: width*0.9,
                 height: height * 0.1,
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(20),
+                  borderRadius: BorderRadius.circular(10),
                   color: Colors.white,
                 ),
                 child: Padding(
@@ -94,14 +94,14 @@ class _DatamanagmentState extends State<Datamanagment> {
                           width: width * 0.7,
                           height: height * 0.6,
                           decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(20),
+                            borderRadius: BorderRadius.circular(15),
                             color: Colors.grey.withOpacity(0.25),
                           ),
                           child: Center(
                             child: Icon(
                               Icons.delete_outline,
                               color: Colors.red,
-                              size: 30,
+                              size: 24,
                             ),
                           ),
                         ),
@@ -113,8 +113,8 @@ class _DatamanagmentState extends State<Datamanagment> {
                           "Clear All History",
                           style: TextStyle(
                             color: Colors.red,
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
                       ),
@@ -124,6 +124,7 @@ class _DatamanagmentState extends State<Datamanagment> {
                           quarterTurns: 2,
                           child: Icon(
                             Icons.arrow_back_ios,
+                            size: 24,
                             color: Colors.grey.withOpacity(0.25),
                           ),
                         ),

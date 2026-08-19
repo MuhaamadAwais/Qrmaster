@@ -19,8 +19,8 @@ class _DesigncontiState extends State<Designconti> {
     double width = MediaQuery.of(context).size.width;
     double height = MediaQuery.of(context).size.height;
     return SizedBox(
-      width: width * 0.37,
-      height: height * 0.17,
+      width: width * 0.3,
+      height:width * 0.3,
       child: Stack(
         clipBehavior: Clip.none,
         children: [
@@ -30,31 +30,31 @@ class _DesigncontiState extends State<Designconti> {
               width: width * 0.37,
               height: height * 0.17,
               child: Card(
-                elevation: 5,
+                elevation: 4,
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(20),
+                  borderRadius: BorderRadius.circular(10),
                 ),
                 child: Container(
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(20),
+                    borderRadius: BorderRadius.circular(10),
                     gradient: LinearGradient(
                       colors: [Colors.green.shade500, Colors.green.shade900],
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
                     ),
                   ),
-                  child: Icon(Icons.qr_code, color: Colors.white, size: 70),
+                  child: Icon(Icons.qr_code, color: Colors.white, size: 40),
                 ),
               ),
             ),
           ),
           Positioned(
-            right: -20,
+            right: -10,
             child: Align(
               alignment: Alignment.topRight,
               child: SizedBox(
-                width: 50,
-                height: 40,
+                width: 30,
+                height: 30,
                 child: Container(
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
@@ -65,6 +65,7 @@ class _DesigncontiState extends State<Designconti> {
                     child: Icon(
                       Icons.auto_awesome_outlined,
                       color: Colors.white,
+                     size: 18,
                     ),
                   ),
                 ),

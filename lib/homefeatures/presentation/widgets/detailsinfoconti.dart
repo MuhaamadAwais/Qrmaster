@@ -12,9 +12,9 @@ class Detailsinfoconti extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          designs(width * 0.25, height * 0.14, "Fast", "Quick Scan", ""),
-          designs(width * 0.25, height * 0.14, "Secure", "Safe & ", "Private"),
-          designs(width * 0.25, height * 0.14, "Easy", "User ", "Friendly"),
+          designs(width * 0.25, height * 0.12, "Fast", "Quick Scan", ""),
+          designs(width * 0.25, height * 0.12, "Secure", "Safe &", "Private"),
+          designs(width * 0.25, height * 0.12, "Easy", "User", "Friendly"),
         ],
       ),
     );
@@ -42,24 +42,24 @@ class Detailsinfoconti extends StatelessWidget {
             maintext,
             style: TextStyle(
               color: Colors.green,
-              fontWeight: FontWeight.bold,
-              fontSize: 18,
+              fontWeight: FontWeight.w700,
+              fontSize: 16,
             ),
           ),
           Text(
             titletext,
             style: TextStyle(
               color: Colors.black,
-              fontWeight: FontWeight.normal,
-              fontSize: 16
+              fontWeight: FontWeight.w400,
+              fontSize: 12,
             ),
           ),
           Text(
             titlestext,
             style: TextStyle(
               color: Colors.black,
-              fontWeight: FontWeight.normal,
-              fontSize: 15
+              fontWeight: FontWeight.w400,
+              fontSize: 12,
             ),
           ),
         ],

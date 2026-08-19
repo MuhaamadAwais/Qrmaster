@@ -4,11 +4,10 @@ class QrProvider extends ChangeNotifier {
   int selectedIndex = 0;
   String text = "";
   String qrdata = "";
-
 void changeIndex(int index) {
   selectedIndex = index;
   text = "";
-  qrdata = "";  // یہ بھی reset کریں
+  qrdata = ""; 
   notifyListeners();
 }
 

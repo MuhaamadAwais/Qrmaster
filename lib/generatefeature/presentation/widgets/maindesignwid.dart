@@ -85,10 +85,10 @@ class _MaindesignwidState extends State<Maindesignwid> {
                 }
               },
               child: Container(
-                width: width,
-                height: height * 0.08,
+                width: width*0.85,
+                height: height * 0.075,
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(20),
+                  borderRadius: BorderRadius.circular(10),
                   gradient: LinearGradient(
                     colors: [Colors.green, Colors.green.shade900],
                   ),

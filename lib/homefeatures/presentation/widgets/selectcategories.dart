@@ -27,8 +27,8 @@ class _SelectcategoriesState extends State<Selectcategories> {
       children: [
         selectdesign(
           0,
-          width,
-          height * 0.2,
+          width * 0.9,
+          height * 0.15,
           Icons.qr_code_outlined,
           "Generate QR",
           "code",
@@ -47,8 +47,8 @@ class _SelectcategoriesState extends State<Selectcategories> {
 
         selectdesign(
           1,
-          width,
-          height * 0.2,
+          width * 0.9,
+          height * 0.15,
           Icons.crop_free,
           "Scan QR ",
           "Code",
@@ -107,16 +107,16 @@ class _SelectcategoriesState extends State<Selectcategories> {
                   duration: Duration(milliseconds: 200),
                   child: Card(
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(20),
+                      borderRadius: BorderRadius.circular(10),
                     ),
-                    elevation: isHovering ? 12 : 5, // 🔥 works now
+                    elevation: isHovering ? 8 : 4, // 🔥 works now
                     child: Stack(
                       children: [
                         Container(
                           width: wid,
                           height: hei,
                           decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(20),
+                            borderRadius: BorderRadius.circular(10),
                             color: Colors.white,
                           ),
                           child: Row(
@@ -126,10 +126,10 @@ class _SelectcategoriesState extends State<Selectcategories> {
                                 child: Padding(
                                   padding: const EdgeInsets.all(12.0),
                                   child: Container(
-                                    height: 120,
-                                    width: 120,
+                                    height: 100,
+                                    width: 100,
                                     decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(20),
+                                      borderRadius: BorderRadius.circular(10),
                                       gradient: LinearGradient(
                                         colors: [
                                           Colors.green,
@@ -140,7 +140,7 @@ class _SelectcategoriesState extends State<Selectcategories> {
                                     child: Icon(
                                       iconconti,
                                       color: Colors.white,
-                                      size: 70,
+                                      size: 40,
                                     ),
                                   ),
                                 ),
@@ -154,20 +154,38 @@ class _SelectcategoriesState extends State<Selectcategories> {
                                     Text(
                                       firsttext,
                                       style: TextStyle(
-                                        fontSize: 18,
-                                        fontWeight: FontWeight.bold,
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w700,
                                       ),
                                     ),
                                     Text(
                                       secondtext,
                                       style: TextStyle(
-                                        fontSize: 18,
-                                        fontWeight: FontWeight.bold,
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w700,
                                       ),
                                     ),
-                                    Text(thirdtext),
-                                    Text(fourthtext),
-                                    Text(fifthtext),
+                                    Text(
+                                      thirdtext,
+                                      style: TextStyle(
+                                        fontSize: 10,
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                    ),
+                                    Text(
+                                      fourthtext,
+                                      style: TextStyle(
+                                        fontSize: 10,
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                    ),
+                                    Text(
+                                      fifthtext,
+                                      style: TextStyle(
+                                        fontSize: 10,
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                    ),
                                   ],
                                 ),
                               ),
@@ -178,7 +196,7 @@ class _SelectcategoriesState extends State<Selectcategories> {
                         // 🔥 show icon on hover
                         if (isHovering)
                           Positioned(
-                            top: 60,
+                            top: 40,
                             right: 20,
                             child: Align(
                               alignment: Alignment.centerRight,

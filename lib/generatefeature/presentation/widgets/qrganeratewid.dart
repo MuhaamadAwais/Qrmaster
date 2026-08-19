@@ -75,71 +75,73 @@ class _QrGenerateWidState extends State<QrGenerateWid> {
     double width = MediaQuery.of(context).size.width;
     double height = MediaQuery.of(context).size.height;
 
-    return SizedBox(
-      height: height * 0.5,
-      width: width,
-      child: Card(
-        elevation: 5,
-        color: Colors.white,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        child: Padding(
-          padding: const EdgeInsets.all(12.0),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              if (widget.data.isNotEmpty)
-                RepaintBoundary(
-                  key: globalKey,
-                  child: QrImageView(
-                    data: widget.data,
-                    version: QrVersions.auto,
-                    size: width * 0.6,
+    return Center(
+      child: SizedBox(
+        height: height * 0.4,
+        width: width*0.9,
+        child: Card(
+          elevation: 4,
+          color: Colors.white,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+          child: Padding(
+            padding: const EdgeInsets.all(12.0),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                if (widget.data.isNotEmpty)
+                  RepaintBoundary(
+                    key: globalKey,
+                    child: QrImageView(
+                      data: widget.data,
+                      version: QrVersions.auto,
+                      size: width * 0.5,
+                    ),
+                  )
+                else
+                  SizedBox(
+                    width: width,
+                    height: height * 0.24,
+                    child: const Center(child: Text("QR code will appear here")),
                   ),
-                )
-              else
-                SizedBox(
-                  width: width,
-                  height: height * 0.24,
-                  child: const Center(child: Text("QR code will appear here")),
-                ),
-              const SizedBox(height: 30),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  designImplement(
-                    width * 0.27,
-                    height * 0.1,
-                    Icons.copy_outlined,
-                    'Copy',
-                    0,
-                    () {
-                      copyQrImageToClipboard(widget.data);
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          backgroundColor: Colors.green,
-                          behavior: SnackBarBehavior.floating,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10),
+                const SizedBox(height: 10),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    designImplement(
+                      width * 0.2,
+                      width * 0.2,
+                      Icons.copy_outlined,
+                      'Copy',
+                      0,
+                      () {
+                        copyQrImageToClipboard(widget.data);
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            backgroundColor: Colors.green,
+                            behavior: SnackBarBehavior.floating,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            dismissDirection: DismissDirection.up,
+                            duration: const Duration(seconds: 2),
+                            content: Text("Copied"),
                           ),
-                          dismissDirection: DismissDirection.up,
-                          duration: const Duration(seconds: 2),
-                          content: Text("Copied"),
-                        ),
-                      );
-                    },
-                  ),
-                  designImplement(
-                    width * 0.27,
-                    height * 0.1,
-                    Icons.share_outlined,
-                    'Share',
-                    0,
-                    _shareQrCode,
-                  ),
-                ],
-              ),
-            ],
+                        );
+                      },
+                    ),
+                    designImplement(
+                      width * 0.2,
+                      width * 0.2,
+                      Icons.share_outlined,
+                      'Share',
+                      0,
+                      _shareQrCode,
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -161,7 +163,7 @@ class _QrGenerateWidState extends State<QrGenerateWid> {
         height: hei,
         decoration: BoxDecoration(
           color: Colors.grey.withOpacity(0.25),
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(10),
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -175,7 +177,7 @@ class _QrGenerateWidState extends State<QrGenerateWid> {
               textselect,
               style: const TextStyle(
                 color: Colors.black,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.w600,
                 fontSize: 16,
               ),
             ),

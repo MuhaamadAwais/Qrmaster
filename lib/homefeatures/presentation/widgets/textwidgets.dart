@@ -15,7 +15,7 @@ class Textwidgets extends StatelessWidget {
             "Welcome to QR",
             style: TextStyle(
               color: Colors.black,
-              fontWeight: FontWeight.bold,
+              fontWeight: FontWeight.w700,
               fontSize: 18,
             ),
           ),
@@ -23,7 +23,7 @@ class Textwidgets extends StatelessWidget {
             "Master",
             style: TextStyle(
               color: Colors.black,
-              fontWeight: FontWeight.bold,
+              fontWeight: FontWeight.w700,
               fontSize: 18,
             ),
           ),
@@ -31,7 +31,7 @@ class Textwidgets extends StatelessWidget {
             "Generate and scan the QR Codes with ease",
             style: TextStyle(
               color: Colors.black,
-              fontWeight: FontWeight.normal,
+              fontWeight: FontWeight.w400,
               fontSize: 16,
             ),
           ),

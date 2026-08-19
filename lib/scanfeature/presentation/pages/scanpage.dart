@@ -81,7 +81,7 @@ class _ScanpageState extends State<Scanpage> with TickerProviderStateMixin {
           "QR Master",
           style: TextStyle(
             fontSize: 18,
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w700,
             color: Colors.white,
           ),
         ),

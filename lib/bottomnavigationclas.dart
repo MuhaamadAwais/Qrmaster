@@ -52,7 +52,7 @@ class Bottomnavigationclas extends StatelessWidget {
             width: 50,
             height: 50,
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: BorderRadius.circular(10),
               color: selectedIndex==index?Colors.green:Colors.transparent,
             ),
             child: 

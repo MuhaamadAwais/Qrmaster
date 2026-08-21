@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:scannerapp/bottomnavigationclas.dart';
 import 'package:scannerapp/generatefeature/presentation/provider/qr_provider.dart';
@@ -10,7 +11,9 @@ import 'package:scannerapp/scanfeature/presentation/pages/scanpage.dart';
 import 'package:scannerapp/scanfeature/presentation/provider/scanprovider.dart';
 import 'package:scannerapp/settingfeature/presentation/provider/settingprovider.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   runApp(const MyApp());
 }
 

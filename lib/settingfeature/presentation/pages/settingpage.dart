@@ -22,7 +22,6 @@ class _SettingpageState extends State<Settingpage>
   late AnimationController _aboutslidecontroller;
   late Animation<double> _fadeanimationtext;
   late Animation<double> _fadeanimationconti;
-  late Animation<Offset> _apperanceslideanimation;
   late Animation<Offset> _datalideanimation;
   late Animation<Offset> _aboutslideanimation;
 
@@ -62,11 +61,6 @@ class _SettingpageState extends State<Settingpage>
       begin: -1,
       end: 1,
     ).animate(_fadeanimationmainconticontroller);
-
-    _apperanceslideanimation = Tween<Offset>(
-      begin: Offset(0, 1),
-      end: Offset.zero,
-    ).animate(_apperanceslidecontroller);
 
     _datalideanimation = Tween<Offset>(
       begin: Offset(0, 1),
@@ -174,8 +168,6 @@ class _SettingpageState extends State<Settingpage>
               SizedBox(height: 10),
               Topcontishow(fadeanimationmainconti: _fadeanimationconti),
               SizedBox(height: 5),
-              // Apperancewid(apperanceanimation: _apperanceslideanimation),
-              SizedBox(height: 3),
               Datamanagment(dataanimation: _datalideanimation),
               SizedBox(height: 3),
               Aboutwid(aboutanimation: _aboutslideanimation),
